@@ -1,0 +1,37 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "GmailFetcherResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject": { "type": "string" },
+                "body": { "type": "string" },
+                "sender": { "type": "string" },
+                "date": { "type": "string" },
+                "id": { "type": "string" }
+              },
+              "required": ["subject", "body", "sender", "date", "id"],
+              "additionalProperties": false
+            }
+          },
+          "total_count": { "type": "number" },
+          "query_used": { "type": "string" },
+          "status": { "type": "string" }
+        },
+        "required": ["emails", "total_count", "query_used", "status"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

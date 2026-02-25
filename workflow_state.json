@@ -1,0 +1,24 @@
+{
+  "agents": {
+    "gmail_fetcher": {
+      "agent_id": "699ed49d5ca3273b30058917",
+      "name": "Gmail Fetcher Agent"
+    },
+    "bug_classifier": {
+      "agent_id": "699ed481109bebe2cf4fa5ba",
+      "name": "Bug Classifier Agent"
+    },
+    "critical_alert": {
+      "agent_id": "699ed49eabeeccd35219c5a1",
+      "name": "Critical Alert Agent"
+    },
+    "report_generator": {
+      "agent_id": "699ed4824ab37f316ab4a8ae",
+      "name": "Report Generator Agent"
+    },
+    "bug_triage_manager": {
+      "agent_id": "699ed4b3109bebe2cf4fa5fe",
+      "name": "Bug Triage Manager"
+    }
+  }
+}

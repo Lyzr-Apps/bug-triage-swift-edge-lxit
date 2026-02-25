@@ -1,0 +1,51 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "BugClassifierResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "classified_bugs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "sender": { "type": "string" },
+                "severity": { "type": "string" },
+                "priority": { "type": "string" },
+                "summary": { "type": "string" },
+                "keywords_found": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "date": { "type": "string" }
+              },
+              "required": ["title", "sender", "severity", "priority", "summary", "keywords_found", "date"],
+              "additionalProperties": false
+            }
+          },
+          "total_classified": { "type": "number" },
+          "severity_breakdown": {
+            "type": "object",
+            "properties": {
+              "critical": { "type": "number" },
+              "high": { "type": "number" },
+              "medium": { "type": "number" },
+              "low": { "type": "number" }
+            },
+            "required": ["critical", "high", "medium", "low"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["classified_bugs", "total_classified", "severity_breakdown"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

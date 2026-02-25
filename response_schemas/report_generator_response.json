@@ -1,0 +1,34 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "ReportGeneratorResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "report_markdown": { "type": "string" },
+          "generated_at": { "type": "string" },
+          "total_bugs_analyzed": { "type": "number" },
+          "severity_summary": {
+            "type": "object",
+            "properties": {
+              "critical": { "type": "number" },
+              "high": { "type": "number" },
+              "medium": { "type": "number" },
+              "low": { "type": "number" }
+            },
+            "required": ["critical", "high", "medium", "low"],
+            "additionalProperties": false
+          },
+          "status": { "type": "string" }
+        },
+        "required": ["report_markdown", "generated_at", "total_bugs_analyzed", "severity_summary", "status"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

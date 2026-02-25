@@ -1,0 +1,37 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "CriticalAlertResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "alerts_sent": { "type": "number" },
+          "critical_bugs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "sender": { "type": "string" },
+                "summary": { "type": "string" },
+                "channel": { "type": "string" },
+                "notified": { "type": "boolean" }
+              },
+              "required": ["title", "sender", "summary", "channel", "notified"],
+              "additionalProperties": false
+            }
+          },
+          "channel_name": { "type": "string" },
+          "status": { "type": "string" }
+        },
+        "required": ["alerts_sent", "critical_bugs", "channel_name", "status"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
